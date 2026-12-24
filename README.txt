@@ -48,6 +48,12 @@ KEYWORD RULES
   "motor" unless it also contains "air". Combine with AND on the positive
   side if needed: Charging AND Valve NOT Butterfly. Multiple NOT terms are
   allowed: motor NOT air NOT electric.
+- Under "All Keywords", if a row matches more than one rule, a ! (bypass)
+  rule is preferred whenever the row's item number fails the normal
+  purchased-part prefix check - otherwise a matching ! rule further down
+  the list could be shadowed by an earlier non-! rule that also matches,
+  silently dropping the row even though selecting that ! keyword on its
+  own would have found it.
 
 DISPLAY LABEL TO SEARCH EXPRESSION
 - Use: Display Label => actual search expression
