@@ -6,7 +6,10 @@ BOM EXPLORER - OFFLINE
 
 MACHINE DETECTION
 - The machine is detected automatically from the top-level item number's
-  prefix, read from the BOM's own "Item: Item No.: ..." line - there is no
+  prefix. The item number and its description are read from the row a few
+  lines below the header - the same row the SPN/PN/type get parsed from -
+  not from the "Item: Item No.:" title line above the header (that line is
+  only used as a fallback, for a flat BOM with no Level column). There is no
   Machine or Worksheet picker to set by hand:
     7-100-xxxx => GFB
     7-230-xxxx => HSG
@@ -23,9 +26,9 @@ MACHINE DETECTION
   is always used.
 
 PURCHASED-PART SCOPE
-- Only rows whose item number starts with 7-999- or 7-972- are searched -
-  these are the two prefixes used for purchased/catalog parts. This isn't
-  user-editable.
+- Only rows whose item number starts with 7-999-, 7-972-, or 1-999- are
+  searched - these are the prefixes used for purchased/catalog parts. This
+  isn't user-editable (PURCHASE_PREFIXES in index.html).
 
 KEYWORD RULES
 - Police Filter: phrase search. The normalized phrase must appear in that
@@ -41,6 +44,16 @@ KEYWORD RULES
   purchased-part prefix check for that keyword only - use this for specific
   items you want found even though their item number isn't 7-999-/7-972-.
   Every other keyword still requires the normal prefix.
+- NOT excludes a term: motor NOT air matches any description containing
+  "motor" unless it also contains "air". Combine with AND on the positive
+  side if needed: Charging AND Valve NOT Butterfly. Multiple NOT terms are
+  allowed: motor NOT air NOT electric.
+- Under "All Keywords", if a row matches more than one rule, a ! (bypass)
+  rule is preferred whenever the row's item number fails the normal
+  purchased-part prefix check - otherwise a matching ! rule further down
+  the list could be shadowed by an earlier non-! rule that also matches,
+  silently dropping the row even though selecting that ! keyword on its
+  own would have found it.
 
 DISPLAY LABEL TO SEARCH EXPRESSION
 - Use: Display Label => actual search expression
