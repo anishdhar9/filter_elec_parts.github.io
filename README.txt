@@ -6,7 +6,10 @@ BOM EXPLORER - OFFLINE
 
 MACHINE DETECTION
 - The machine is detected automatically from the top-level item number's
-  prefix, read from the BOM's own "Item: Item No.: ..." line - there is no
+  prefix. The item number and its description are read from the row a few
+  lines below the header - the same row the SPN/PN/type get parsed from -
+  not from the "Item: Item No.:" title line above the header (that line is
+  only used as a fallback, for a flat BOM with no Level column). There is no
   Machine or Worksheet picker to set by hand:
     7-100-xxxx => GFB
     7-230-xxxx => HSG
@@ -41,6 +44,10 @@ KEYWORD RULES
   purchased-part prefix check for that keyword only - use this for specific
   items you want found even though their item number isn't 7-999-/7-972-.
   Every other keyword still requires the normal prefix.
+- NOT excludes a term: motor NOT air matches any description containing
+  "motor" unless it also contains "air". Combine with AND on the positive
+  side if needed: Charging AND Valve NOT Butterfly. Multiple NOT terms are
+  allowed: motor NOT air NOT electric.
 
 DISPLAY LABEL TO SEARCH EXPRESSION
 - Use: Display Label => actual search expression
