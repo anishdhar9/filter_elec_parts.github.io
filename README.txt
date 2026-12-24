@@ -26,9 +26,9 @@ MACHINE DETECTION
   is always used.
 
 PURCHASED-PART SCOPE
-- Only rows whose item number starts with 7-999- or 7-972- are searched -
-  these are the two prefixes used for purchased/catalog parts. This isn't
-  user-editable.
+- Only rows whose item number starts with 7-999-, 7-972-, or 1-999- are
+  searched - these are the prefixes used for purchased/catalog parts. This
+  isn't user-editable (PURCHASE_PREFIXES in index.html).
 
 KEYWORD RULES
 - Police Filter: phrase search. The normalized phrase must appear in that
