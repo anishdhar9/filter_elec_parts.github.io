@@ -16,7 +16,8 @@ MACHINE DETECTION
     7-260-xxxx => Mills
     7-700-xxxx => Coater
 - If the prefix isn't one of these, the tool shows an error and search stays
-  disabled rather than guessing.
+  disabled rather than guessing - unless you pick a machine manually under
+  Advanced Search (see below).
 - Once detected, a line under the file picker shows the machine, the SPN and
   PN parsed out of the top-level item's own description, the top item
   number, and the remaining description text - e.g.
@@ -87,3 +88,32 @@ RESULTS TABLE / EXPORT
   of columns kept for provenance: Machine, Search Parameter, Search
   Expression, Item Number, Description, Assembly, Assembly Path, Quantity,
   Level, Source Sheet, and Source Row.
+
+ADVANCED SEARCH
+- Click "Advanced Search" (next to Search BOM / Clear Results) to reveal a
+  panel with a Machine override and a keyword editor. It's hidden by
+  default - normal use never needs it.
+- Machine override: pick GFB / HSG / Mills / Coater manually to replace
+  whatever was auto-detected (or wasn't detected at all) for the loaded
+  file. This also unlocks Search on a file whose top item number has an
+  unrecognized or missing prefix, which is otherwise a hard error - pick a
+  machine there and Search becomes available, using that machine's keyword
+  list against the loaded file regardless of whether the file "really" is
+  that machine.
+- Keyword editor: add a new rule (same syntax as everywhere else - phrase,
+  AND, NOT, Label => expression, ! bypass) or remove one by clicking the ×
+  on its chip. "Reset keywords" restores the current machine's list back to
+  what's hardcoded in index.html.
+- These edits are session-only: they live in memory for as long as the tab
+  stays open and apply to every file you load afterward in that tab, but
+  reset the moment the page is reloaded. They never modify index.html, and
+  there's no way to save them permanently from the browser - that's by
+  design, so a forgotten local override can never silently diverge from
+  what's actually shipped in the file.
+- One caveat: the context line (machine · SPN · PN · item · type) only
+  becomes visible once a search has actually run, since it lives inside the
+  Results panel. Overriding the machine before your first search updates it
+  internally and enables Search, but you won't see the new context line on
+  screen until after you click Search BOM - the status bar message
+  ("Machine manually set to ...") is the only immediate on-screen
+  confirmation before that.
