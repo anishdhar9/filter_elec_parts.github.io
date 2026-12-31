@@ -110,10 +110,7 @@ ADVANCED SEARCH
   there's no way to save them permanently from the browser - that's by
   design, so a forgotten local override can never silently diverge from
   what's actually shipped in the file.
-- One caveat: the context line (machine · SPN · PN · item · type) only
-  becomes visible once a search has actually run, since it lives inside the
-  Results panel. Overriding the machine before your first search updates it
-  internally and enables Search, but you won't see the new context line on
-  screen until after you click Search BOM - the status bar message
-  ("Machine manually set to ...") is the only immediate on-screen
-  confirmation before that.
+- The context line (machine · SPN · PN · item · type) sits right under the
+  Search BOM / Clear Results / Advanced Search buttons, so it updates and
+  stays visible as soon as a file is detected or a machine is picked under
+  Advanced Search - you don't need to run a search first to see it.
